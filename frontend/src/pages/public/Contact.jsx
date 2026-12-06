@@ -25,15 +25,21 @@ export default function Contact() {
       "",
       form.message.trim(),
     ].join("\n");
-    const mailtoUrl = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(form.subject.trim())}&body=${encodeURIComponent(body)}`;
-    window.location.href = mailtoUrl;
-    setNotice("Your email app should open with this inquiry. Review it and press Send to contact support.");
+    const composeParams = new URLSearchParams({
+      view: "cm",
+      fs: "1",
+      to: SUPPORT_EMAIL,
+      su: form.subject.trim(),
+      body,
+    });
+    window.location.href = `https://mail.google.com/mail/?${composeParams.toString()}`;
+    setNotice("Opening Gmail with your inquiry. Review it and press Send to contact support.");
   };
   return (
     <div className="public-inner content-page">
       <div className="public-page-heading"><span className="eyebrow">CONTACT US</span><h1>Have a question or partnership idea?</h1><p>Fill in the details below to prepare an email to our support team.</p></div>
       <div className="contact-layout">
-        <aside className="contact-info"><div className="feature-icon"><Mail size={20} /></div><h2>Contact support</h2><p>For account or product questions, start with the FAQ or email us at <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.</p><Link className="text-btn" to="/faq">Browse FAQ →</Link></aside>
+        <aside className="contact-info"><div className="feature-icon"><Mail size={20} /></div><h2>Contact support</h2><p>For account or product questions, start with the FAQ or email us at <a href={`https://mail.google.com/mail/?${new URLSearchParams({ view: "cm", fs: "1", to: SUPPORT_EMAIL }).toString()}`}>{SUPPORT_EMAIL}</a>.</p><Link className="text-btn" to="/faq">Browse FAQ →</Link></aside>
         <form className="form-card contact-form" onSubmit={submit}>
           {notice && <div className="form-error" role="status">{notice}</div>}
           <div className="form-grid">
