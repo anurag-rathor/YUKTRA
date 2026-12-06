@@ -1,7 +1,10 @@
-const API_URL = (
+const configuredApiUrl =
   import.meta.env.VITE_API_URL ||
-  `http://${window.location.hostname}:5000/api/v1`
-).replace(/\/$/, "");
+  `http://${window.location.hostname}:5000/api/v1`;
+const normalizedApiUrl = configuredApiUrl.replace(/\/+$/, "");
+const API_URL = normalizedApiUrl.endsWith("/api/v1")
+  ? normalizedApiUrl
+  : `${normalizedApiUrl}/api/v1`;
 
 let accessToken = null;
 let refreshPromise = null;

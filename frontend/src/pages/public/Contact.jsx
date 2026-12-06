@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Mail, Send } from "lucide-react";
 
+const SUPPORT_EMAIL = "anuragrathorji7830@gmail.com";
+
 export default function Contact() {
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
   const [errors, setErrors] = useState({});
@@ -17,13 +19,21 @@ export default function Contact() {
     if (form.message.length > 2000) next.message = "Message cannot exceed 2000 characters";
     setErrors(next); setNotice("");
     if (Object.keys(next).length) return;
-    setNotice("Contact submission is not configured yet. No message was sent because the backend has not approved a contact endpoint.");
+    const body = [
+      `Name: ${form.name.trim()}`,
+      `Email: ${form.email.trim()}`,
+      "",
+      form.message.trim(),
+    ].join("\n");
+    const mailtoUrl = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(form.subject.trim())}&body=${encodeURIComponent(body)}`;
+    window.location.href = mailtoUrl;
+    setNotice("Your email app should open with this inquiry. Review it and press Send to contact support.");
   };
   return (
     <div className="public-inner content-page">
-      <div className="public-page-heading"><span className="eyebrow">CONTACT US</span><h1>Have a question or partnership idea?</h1><p>Send us the details below. This form is ready for integration but is not connected to a backend endpoint.</p></div>
+      <div className="public-page-heading"><span className="eyebrow">CONTACT US</span><h1>Have a question or partnership idea?</h1><p>Fill in the details below to prepare an email to our support team.</p></div>
       <div className="contact-layout">
-        <aside className="contact-info"><div className="feature-icon"><Mail size={20} /></div><h2>Contact support</h2><p>For account or product questions, start with the FAQ. A real contact address will be configured by the product owner.</p><Link className="text-btn" to="/faq">Browse FAQ →</Link></aside>
+        <aside className="contact-info"><div className="feature-icon"><Mail size={20} /></div><h2>Contact support</h2><p>For account or product questions, start with the FAQ or email us at <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.</p><Link className="text-btn" to="/faq">Browse FAQ →</Link></aside>
         <form className="form-card contact-form" onSubmit={submit}>
           {notice && <div className="form-error" role="status">{notice}</div>}
           <div className="form-grid">
@@ -32,7 +42,7 @@ export default function Contact() {
           </div>
           <div className="field"><label htmlFor="contact-subject">Subject</label><input className="text-input" id="contact-subject" value={form.subject} onChange={(e)=>set("subject",e.target.value)} />{errors.subject && <small className="field-error">{errors.subject}</small>}</div>
           <div className="field"><label htmlFor="contact-message">Message</label><textarea className="text-input" id="contact-message" rows="7" maxLength="2000" value={form.message} onChange={(e)=>set("message",e.target.value)} /><span className="character-count">{form.message.length}/2000</span>{errors.message && <small className="field-error">{errors.message}</small>}</div>
-          <button className="primary-btn compact" type="submit">Submit inquiry <Send size={16} /></button>
+          <button className="primary-btn compact" type="submit">Open email to submit <Send size={16} /></button>
         </form>
       </div>
     </div>

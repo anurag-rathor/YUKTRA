@@ -33,6 +33,14 @@ The workspace contains the React frontend, Express API, and Prisma/PostgreSQL da
 
 The Vite app is served at `http://localhost:5173`; the API health endpoint is `http://localhost:5000/api/v1/health`.
 
+## Render deployment
+
+The production frontend API base URL is configured in `frontend/.env.production` as `https://yuktra.onrender.com/api/v1`. If deploying the frontend through Render, keep the service root directory set to `frontend` and use `npm ci` as the build install step followed by `npm run build`.
+
+Set the backend Render service's `CLIENT_URL` to the exact public origin of the deployed frontend (without a trailing slash). Keep database credentials and `ACCESS_TOKEN_SECRET` in Render environment variables, not in frontend files.
+
+Check the deployed backend at `https://yuktra.onrender.com/api/v1/health` and `https://yuktra.onrender.com/api/v1/db-test`.
+
 ## Open on a phone
 
 1. Connect the phone and computer to the same Wi-Fi/hotspot.
