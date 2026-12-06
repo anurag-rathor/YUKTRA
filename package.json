@@ -1,0 +1,19 @@
+{
+  "name": "yuktra-workspace",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "concurrently -k -n backend,frontend -c cyan,green \"npm:dev:backend\" \"npm:dev:frontend\"",
+    "dev:backend": "npm --prefix backend/backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev -- --host 0.0.0.0",
+    "build": "npm --prefix frontend run build",
+    "lint": "npm --prefix frontend run lint",
+    "db:generate": "npm --prefix backend/backend run db:generate",
+    "db:migrate": "npm --prefix backend/backend run db:migrate",
+    "db:deploy": "npm --prefix backend/backend run db:deploy",
+    "db:seed": "npm --prefix backend/backend run db:seed"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
